@@ -1,0 +1,21 @@
+.sales-dashboard { max-width: 1200px; margin: 0 auto; }
+.sales-intro { color: #64748b; margin-top: -8px; }
+.sales-nav-actions { display: flex; align-items: center; gap: 18px; }
+.sales-nav-actions form { margin: 0; }
+.sales-search { display: flex; align-items: center; gap: 10px; margin: 24px 0; flex-wrap: wrap; }
+.sales-search input { min-width: 260px; flex: 1; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 8px; }
+.sales-clear { color: #475569; text-decoration: none; }
+.sales-table-wrap { overflow-x: auto; margin-top: 18px; padding: 8px 18px; }
+.sales-table { width: 100%; border-collapse: collapse; min-width: 760px; }
+.sales-table th, .sales-table td { padding: 15px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: middle; }
+.sales-table th { color: #475569; font-size: .85rem; }
+.sales-table td small { display: block; color: #64748b; margin-top: 4px; }
+.stage-label { display: inline-block; padding: 5px 9px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: .8rem; font-weight: 600; }
+.stage-form { display: flex; gap: 8px; align-items: center; }
+.stage-form select { max-width: 145px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+.sales-empty { padding: 24px; text-align: center; color: #64748b; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (max-width: 640px) {
+  .sales-search { align-items: stretch; }
+  .sales-search input { min-width: 100%; }
+}
