@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sales Pipeline | SunGrid</title>
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+    <link rel="stylesheet" th:href="@{/css/sales-dashboard.css}">
+</head>
+<body>
+<nav class="nav">
+    <a class="brand" th:href="@{/}">☀ SunGrid · Sales</a>
+    <div class="sales-nav-actions">
+        <a th:href="@{/sales/leads}">Pipeline</a>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn small" type="submit">Log out</button>
+        </form>
+    </div>
+</nav>
+<main class="section sales-dashboard">
+    <p class="eyebrow">SALES WORKSPACE</p>
+    <h1>Lead pipeline</h1>
+    <p class="sales-intro">Search customer enquiries and keep each opportunity moving.</p>
+
+    <form class="sales-search" method="get" th:action="@{/sales/leads}">
+        <label class="visually-hidden" for="lead-search">Search by name or email</label>
+        <input id="lead-search" name="q" type="search" th:value="${q}"
+               placeholder="Search customer name or email">
+        <button class="btn" type="submit">Search</button>
+        <a class="sales-clear" th:href="@{/sales/leads}">Clear</a>
+    </form>
+
+    <div class="sales-table-wrap panel">
+        <table class="sales-table">
+            <thead>
+            <tr>
+                <th>Customer</th><th>Contact</th><th>Solar estimate</th><th>Stage</th><th>Update stage</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="lead : ${leads}">
+                <td>
+                    <strong th:text="${lead.fullName}">Customer name</strong>
+                    <small th:text="${lead.city}">City</small>
+                </td>
+                <td>
+                    <span th:text="${lead.email}">email@example.com</span>
+                    <small th:text="${lead.phone}">Phone</small>
+                </td>
+                <td th:if="${lead.estimate != null}">
+                    <span th:text="${#numbers.formatDecimal(lead.estimate.systemSizeKw,1,2) + ' kW'}">0.00 kW</span>
+                    <small th:text="${'₹' + #numbers.formatInteger(lead.estimate.estimatedCost,1,'COMMA')}">₹0</small>
+                </td>
+                <td th:unless="${lead.estimate != null}">—</td>
+                <td><span class="stage-label" th:text="${lead.stage}">NEW</span></td>
+                <td>
+                    <form class="stage-form" th:action="@{/sales/leads/{id}/stage(id=${lead.id})}" method="post">
+                        <select name="stage" aria-label="Select new pipeline stage">
+                            <option th:each="stage : ${stages}" th:value="${stage}"
+                                    th:text="${stage}" th:selected="${stage == lead.stage}"></option>
+                        </select>
+                        <button class="btn small" type="submit">Save</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <p class="sales-empty" th:if="${#lists.isEmpty(leads)}">No leads found. New customer enquiries will appear here.</p>
+    </div>
+</main>
+</body>
+</html>
