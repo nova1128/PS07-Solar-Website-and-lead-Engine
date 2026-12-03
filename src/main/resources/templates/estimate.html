@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Solar Estimate | SunGrid</title><meta name="description" content="Draw your rooftop and explore an indicative solar estimate.">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css">
+</head>
+<body>
+<nav class="nav"><a class="brand" href="/">☀ SunGrid</a><div><a href="/services">Services</a><a href="/projects">Projects</a><a class="btn small" href="/estimate">Estimate</a></div></nav>
+<main class="section">
+  <p class="eyebrow">YOUR ROOFTOP, YOUR NUMBERS</p><h1>Estimate your solar potential.</h1>
+  <p class="lead">Draw your roof boundary on the map to calculate an indicative system size, generation, cost and savings. A site survey is required for a final proposal.</p>
+  <div class="estimate-grid">
+    <section class="panel"><h3>1. Mark your roof</h3><div id="map" role="application" aria-label="Map for drawing roof boundary"></div>
+      <p class="hint">Use the polygon or rectangle tool. You can edit or delete your shape before calculating.</p>
+      <button id="estimateBtn" class="btn" type="button">Calculate estimate</button><p id="estimateStatus" class="hint" role="status" aria-live="polite"></p>
+      <div id="result" class="result" hidden aria-live="polite"></div>
+    </section>
+    <section class="panel"><h3>2. Request a callback</h3><form id="leadForm">
+      <label>Full name<input name="fullName" required maxlength="100" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Phone<input name="phone" required pattern="[0-9+() -]{8,20}" autocomplete="tel"></label>
+      <label>City<input name="city" maxlength="80" autocomplete="address-level2"></label>
+      <label>Message<textarea name="message" rows="3" maxlength="1000"></textarea></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit">Request a callback</button><p id="leadStatus" class="hint" role="status" aria-live="polite"></p>
+    </form></section>
+  </div>
+</main><footer>© 2026 SunGrid Solar · Estimates are indicative only.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+<script src="/js/estimator.js"></script>
+</body></html>
