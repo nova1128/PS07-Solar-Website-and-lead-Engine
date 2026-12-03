@@ -1,39 +1,67 @@
-# SunGrid — Solar Website & Lead Engine
+# Solar Website & Lead Engine
 
-Spring Boot + Thymeleaf rooftop solar estimator and lead-management application.
+A full-stack rooftop solar website and lead management platform built using **Java, Spring Boot, Spring Security, Thymeleaf, and Spring Data JPA**.
 
-## Run locally
-1. Install JDK 17+ and Maven.
-2. Run `mvn spring-boot:run`.
-3. Open http://localhost:8080.
-4. Draw a roof on the Estimate page, calculate, then submit a callback request.
-5. Sales pipeline: http://localhost:8080/login (demo `sales` / `Sales@123`).
-6. Admin CMS: sign in as `admin` / `Admin@123`, then visit `/admin/pages`.
+The platform helps solar companies showcase their services, provide customers with rooftop solar estimates, capture potential customer leads, and manage those leads through a sales pipeline.
 
-The starter uses file-backed H2 for a frictionless demo. To use MySQL, replace datasource properties in `application.properties` with your database URL, username and password. Do not commit real credentials.
+## Team Members & Contributions
 
-## Estimate assumptions
-The starter uses editable defaults: 80% usable roof area, 2 m² per panel, 550 W per panel, 120 kWh/month per kW, ₹65,000/kW and ₹8/kWh. These are illustrative assumptions and must be calibrated with the provider's actual pricing and local conditions.
+This project is developed collaboratively by a team of four contributors, with each member responsible for a dedicated module.
 
-## Team workflow
-See `TEAM_WORKFLOW.md` for file ownership, branch names, commit sequences and merge order. Keep `pom.xml`, `application.properties`, `SecurityConfig.java`, domain entities and repositories owned by Contributor 1 to minimize collisions.
+| Contributor | Team Member | Contributions |
+|---|---|---|
+| 1 | **Kavya Agarwal** | Project foundation, Spring Boot configuration, domain entities, JPA repositories, authentication, and Spring Security |
+| 2 | **Uttam Singh** | Public website, homepage, services and projects pages, interactive roof drawing, and solar estimation |
+| 3 | **Kanak Pratap Singh** | Lead capture, customer enquiry management, database operations, and sales pipeline management |
+| 4 | **Prayag Sharma** | Content Management System (CMS), administration features, dynamic content pages, and sitemap generation |
 
-## Backend Architecture
+### Development Workflow
 
-The application is built using Java and Spring Boot.
+- Individual Git branches for each contributor.
+- Independent development of assigned modules.
+- Shared entities, repositories, and security configuration maintained by Contributor 1.
+- Feature branches merged into the main branch after review and integration.
+- Git and GitHub for collaborative version control.
 
-### Main Components
-- config: Application and security configuration.
-- domain: Core entities such as Lead, RoofEstimate, PricingRule, and ContentPage.
-- repository: Spring Data JPA repositories.
-- web: Authentication and controller endpoints.
-- resources/templates: Thymeleaf HTML templates.
+## Features
 
-### Authentication
-The application uses Spring Security with role-based access.
+### 1. Public Website
+- Responsive homepage for showcasing solar solutions.
+- Services and project information pages.
+- Customer-friendly navigation and interface.
 
-Demo credentials:
-- Sales: sales / Sales@123
-- Admin: admin / Admin@123
+### 2. Solar Estimation
+- Interactive roof-area selection using polygon drawing.
+- Estimate rooftop area and solar panel requirements.
+- Calculate estimated electricity generation.
+- Calculate approximate installation cost and savings.
+- Save estimate details for future reference.
 
-These credentials are for local development only.
+### 3. Lead Management
+- Capture customer details along with their solar estimates.
+- Store leads in the database.
+- Track customer enquiries.
+- Organize leads through different sales pipeline stages.
+
+### 4. Sales Pipeline
+- NEW
+- CONTACTED
+- SITE_VISIT
+- PROPOSAL_SENT
+- WON
+- LOST
+
+### 5. Authentication and Authorization
+- Spring Security-based authentication.
+- Role-based access for Sales and Admin users.
+- Protected sales and administration sections.
+- BCrypt password encoding.
+
+### 6. Content Management
+- Manage website content through an administration interface.
+- Maintain published content pages.
+- Support dynamic content management.
+
+---
+
+**Continue the rest of your existing README from the Technology Stack section onward.** Remove the old Team Members & Responsibilities section near the bottom so the contributor details aren't repeated.
